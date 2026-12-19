@@ -1,0 +1,15 @@
+- name: Say hello to the nodes
+  hosts: nodes
+  gather_facts: false
+  tasks:
+    - name: Log in, and see whether Ansible can work there
+      ansible.builtin.ping:
+
+    - name: Ask for the name
+      ansible.builtin.command: hostname
+      register: answer
+      changed_when: false
+
+    - name: Show it
+      ansible.builtin.debug:
+        msg: "{{ answer.stdout }} answers"

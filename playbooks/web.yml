@@ -1,0 +1,38 @@
+- name: A web server on each node
+  hosts: nodes
+  become: true
+  gather_facts: false
+  tasks:
+    - name: Install nginx
+      ansible.builtin.apt:
+        name: nginx
+        update_cache: true
+        lock_timeout: 300 # a new VM can be busy with its first updates
+
+    - name: Write the page
+      ansible.builtin.copy:
+        dest: /var/www/html/index.html
+        content: "Hello from {{ inventory_hostname }}\n"
+        mode: "0644"
+
+    - name: Start nginx with the VM
+      ansible.builtin.systemd_service:
+        name: nginx
+        enabled: true
+        state: started
+
+- name: Look at the pages from here
+  hosts: nodes
+  gather_facts: false
+  tasks:
+    - name: Get the page
+      ansible.builtin.uri:
+        url: "http://{{ inventory_hostname }}/"
+        return_content: true
+      register: page
+      delegate_to: localhost
+
+    - name: Check that it's the page of this node
+      ansible.builtin.assert:
+        that: page.content == "Hello from " ~ inventory_hostname ~ "\n"
+        success_msg: "{{ page.content | trim }}"
