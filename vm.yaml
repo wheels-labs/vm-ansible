@@ -3,7 +3,7 @@ kind: VM
 metadata: {name: ansible}
 spec:
   title: Ubuntu 26.04 with Ansible
-  from: {vm: ubuntu-26.04@v0.1.1}
+  from: {vm: wheels-labs/ubuntu-26.04:v0.1.2}
   build: {tool: script, file: ./setup.sh}
   prebuilt: true
   size: 10Gi

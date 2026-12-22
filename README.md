@@ -7,7 +7,7 @@ It is prebuilt and downloaded automatically from `ghcr.io/wheels-labs/vm-ansible
 it, without logging in. To build it yourself instead:
 
 ```bash
-wheels vm build ansible@v0.0.1
+wheels vm build wheels-labs/ansible:v0.0.2
 ```
 
 Each VM of it has examples in `~/playbooks`, for a session with the VMs `node1` and `node2`:
